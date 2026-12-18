@@ -180,12 +180,12 @@
     <main class="w-full max-w-[1440px] mx-auto px-4 sm:px-6 mt-5 flex-1">
 
         <!-- Chia rõ 2 khu vực song song: Trái (Danh sách người chơi) | Phải (Nội dung câu đố) -->
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-start w-full">
-            <!-- Khu vực 1: Bên trái là danh sách người chơi (luôn hiển thị) -->
-            <aside id="playersStrip" class="md:col-span-4 lg:col-span-3 w-full md:sticky md:top-24"></aside>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-5 items-start w-full">
+            <!-- Khu vực 1: Điện thoại/MTB cố định 1 hàng trên cùng | Máy tính menu dọc bên trái -->
+            <aside id="playersStrip" class="lg:col-span-3 w-full sticky top-[68px] lg:top-24 z-30"></aside>
 
             <!-- Khu vực 2: Bên phải là toàn bộ nội dung câu đố & 4 vòng thi -->
-            <div class="md:col-span-8 lg:col-span-9 w-full min-w-0">
+            <div class="lg:col-span-9 w-full min-w-0">
 
         <!-- ============================================== -->
         <!-- 0. INTRO SCREEN                                -->
@@ -504,14 +504,14 @@
             if (!strip) return;
             const sorted = [...contestants].sort((a, b) => b.score - a.score);
             strip.innerHTML = `
-                <div class="olympia-panel rounded-2xl p-3.5 flex flex-col gap-2.5">
-                    <div class="flex items-center justify-between border-b border-sky-400/20 pb-2 mb-0.5">
+                <div class="olympia-panel rounded-2xl p-2 sm:p-2.5 lg:p-3.5 flex flex-col gap-2">
+                    <div class="hidden lg:flex items-center justify-between border-b border-sky-400/20 pb-2 mb-0.5">
                         <span class="text-xs font-black uppercase tracking-wider text-sky-300 flex items-center gap-1.5">
                             <i class="fa-solid fa-users text-amber-400"></i> Thí sinh thi đấu
                         </span>
                         <span class="text-[10px] font-bold text-slate-400">Trực tiếp</span>
                     </div>
-                    <div id="playersListVertical" class="flex flex-col gap-2"></div>
+                    <div id="playersListVertical" class="grid grid-cols-4 lg:flex lg:flex-col gap-1.5 sm:gap-2"></div>
                 </div>
             `;
             const listEl = document.getElementById('playersListVertical');
@@ -522,15 +522,15 @@
                     ? 'bg-indigo-900/95 border-2 border-amber-400 shadow-lg shadow-amber-500/20'
                     : 'bg-slate-900/85 border border-sky-400/25';
                 listEl.innerHTML += `
-                    <div class="${cardClass} backdrop-blur-md rounded-xl px-3 py-2.5 flex items-center justify-between gap-2 transition-all">
-                        <div class="flex items-center gap-2.5 min-w-0">
-                            <span class="text-2xl shrink-0">${p.avatar}</span>
-                            <div class="min-w-0">
-                                <div class="text-xs font-black text-white truncate">${p.name} ${p.isPlayer ? '<span class="text-amber-300">(Bạn)</span>' : ''}</div>
-                                <div class="text-[10px] font-bold ${badgeColor} inline-block px-1.5 py-0.5 rounded-md mt-0.5">Hạng ${rank}</div>
+                    <div class="${cardClass} backdrop-blur-md rounded-xl px-1.5 py-2 sm:px-2.5 lg:px-3 lg:py-2.5 flex flex-col lg:flex-row items-center justify-between gap-1 lg:gap-2 text-center lg:text-left transition-all min-w-0">
+                        <div class="flex flex-col lg:flex-row items-center gap-0.5 lg:gap-2.5 min-w-0 w-full">
+                            <span class="text-lg sm:text-xl lg:text-2xl shrink-0 leading-none">${p.avatar}</span>
+                            <div class="min-w-0 w-full">
+                                <div class="text-[10px] sm:text-xs font-black text-white truncate">${p.name} <span class="hidden lg:inline">${p.isPlayer ? '<span class="text-amber-300">(Bạn)</span>' : ''}</span></div>
+                                <div class="text-[9px] sm:text-[10px] font-bold ${badgeColor} inline-block px-1.5 py-0.5 rounded-md mt-0.5">#${rank}</div>
                             </div>
                         </div>
-                        <div class="font-mono font-black text-lg ${p.isPlayer ? 'text-amber-300' : 'text-sky-300'} shrink-0">${p.score}</div>
+                        <div class="font-mono font-black text-sm sm:text-base lg:text-lg ${p.isPlayer ? 'text-amber-300' : 'text-sky-300'} shrink-0 leading-none">${p.score}</div>
                     </div>
                 `;
             });
